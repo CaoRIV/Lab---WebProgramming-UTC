@@ -1,0 +1,68 @@
+﻿@*
+    For more information on enabling MVC for empty projects, visit https://go.microsoft.com/fwlink/?LinkID=397860
+*@
+@model IEnumerable<Student>
+@{
+    ViewData["Title"] = "Student List";
+    Layout = "~/Views/Shared/MyLayout.cshtml";
+}
+<a asp-action="Create" class="btn btn-primary">Create Student</a>
+<table class="table table-striped">
+   <thead>
+        <tr>
+           <th>Mã</th>
+           <th>Ảnh</th>
+           <th>Họ Tên</th>
+           <th>Ngày Sinh</th>
+           <th>Ngành</th>
+           <th>Giới Tính</th>
+           <th>Hệ ĐT</th>
+           <th>Địa Chỉ</th>
+           <th>Email</th>
+        </tr>
+   </thead>
+   <tbody>
+        @foreach(var s in Model)
+        {
+            <tr>
+                <td>@s.Id</td>
+                <td>
+                    @if (!string.IsNullOrEmpty(s.AvatarUrl))
+                    {
+                        <img src="@s.AvatarUrl" alt="@s.Name" style="width: 50px; height: 50px; border-radius: 50%;" />
+                    }
+                    else
+                    {
+                        <img src="/images/avatars/default.png" alt="" style="width: 50px; height: 50px; border-radius: 50%;" />
+                    }
+                </td>
+                <td>@s.Name</td>
+                <td>@s.DateOfBorth</td>
+                @{
+                    string str = "";
+                    switch (s.Branch)
+                    {
+                        case Branch.IT:
+                        str = "CNTT";
+                        break;
+                        case Branch.BE:
+                        str = "Kinh Tế";
+                        break;
+                        case Branch.CE:
+                        str = "Công Trình";
+                        break;
+                        case Branch.EE:
+                        str = "Điện - Điện Tử";
+                        break;
+                    }
+                }
+                <td>@str</td>
+                <td>@(s.Gender==Gender.Male?"Name":"Nữ")</td>
+                <td>@(s.IsRegular?"Chính Quy":"Phi Chính Quy")</td>
+                <td>@s.Address</td>
+                <td>@s.Email</td>
+            </tr>
+        }
+   </tbody>
+</table>
+
