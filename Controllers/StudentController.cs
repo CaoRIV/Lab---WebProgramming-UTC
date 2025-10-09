@@ -20,10 +20,12 @@ namespace Lab1_WebProgramming.Controllers
                     Name = "Trần Xuân Tuấn",
                     Branch = Branch.IT,
                     Gender = Gender.Male,
+                    DateOfBirth = DateTime.Now,
                     IsRegular = true,
                     Address = "Hà Nội",
                     Email = "xuantuan@gmail.com",
-                    AvatarUrl = "/images/avatars/avatar1.png"
+                    AvatarUrl = "/images/avatars/avatar1.png",
+                    Score = 9.0
                 },
                 new Student()
                 {
@@ -31,10 +33,12 @@ namespace Lab1_WebProgramming.Controllers
                     Name = "Nguyễn Thị Ngọc Lan",
                     Branch = Branch.BE,
                     Gender = Gender.Female,
+                    DateOfBirth = DateTime.Now,
                     IsRegular = true,
                     Address = "Thái Nguyên",
                     Email = "ngoclan@gmail.com",
-                    AvatarUrl = "/images/avatars/avatar2.png"
+                    AvatarUrl = "/images/avatars/avatar2.png",
+                    Score = 9.5
                 },
                 new Student()
                 {
@@ -42,10 +46,12 @@ namespace Lab1_WebProgramming.Controllers
                     Name = "Trần Văn Nam",
                     Branch = Branch.CE,
                     Gender = Gender.Male,
+                    DateOfBirth = DateTime.Now,
                     IsRegular = true,
                     Address = "Hà Tĩnh",
                     Email = "tranNam@g.com",
-                    AvatarUrl = "/images/avatars/avatar3.png"
+                    AvatarUrl = "/images/avatars/avatar3.png",
+                    Score = 8.25
                 },
                 new Student()
                 {
@@ -53,10 +59,12 @@ namespace Lab1_WebProgramming.Controllers
                     Name = "Lê Nguyễn Ngọc Anh",
                     Branch = Branch.EE,
                     Gender = Gender.Female,
+                    DateOfBirth = DateTime.Now,
                     IsRegular = true,
                     Address = "Hà Nội",
                     Email = "ngocanh@g.com",
-                    AvatarUrl = "/images/avatars/avatar4.png"
+                    AvatarUrl = "/images/avatars/avatar4.png",
+                    Score = 8.75
                 }
             };
         }
@@ -96,9 +104,14 @@ namespace Lab1_WebProgramming.Controllers
                 s.AvatarUrl = "/images/avatars/" + uniqueFileName;
             }
 
-            s.Id = listStudents.Last<Student>().Id + 1;
-            listStudents.Add(s);
-            return View("Index", listStudents);
+            if (ModelState.IsValid)
+            {
+                s.Id = listStudents.Last<Student>().Id + 1;
+                listStudents.Add(s);
+                return View("Index", listStudents);
+            }
+            ViewBag.AllGenders = Enum.GetValues(typeof(Gender)).Cast<Gender>().ToList();            
+            return View();
         }
     }
 }

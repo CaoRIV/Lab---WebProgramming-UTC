@@ -11,10 +11,11 @@
 using System;
 using System.Reflection;
 
+[assembly: Microsoft.Extensions.Configuration.UserSecrets.UserSecretsIdAttribute("d3e8fded-1b90-4aee-a0f1-b69b17d04ae7")]
 [assembly: System.Reflection.AssemblyCompanyAttribute("Lab1-WebProgramming")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+78913e4e875160e3a458c919e68b6784c3041647")]
 [assembly: System.Reflection.AssemblyProductAttribute("Lab1-WebProgramming")]
 [assembly: System.Reflection.AssemblyTitleAttribute("Lab1-WebProgramming")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]
